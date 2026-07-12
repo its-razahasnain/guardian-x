@@ -1,6 +1,3 @@
-def give_tab_space(tab_count):
-    return "\t" * tab_count
-
 def new_line():
     print("\n", end="")
 

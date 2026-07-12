@@ -1,17 +1,42 @@
-from helper import print_isequals, give_tab_space, new_line
+from helper import print_isequals, new_line
+import os
+
+
 class GuardianX:
     def __init__(self):
         pass
 
+    def get_folder_path(self):
+        folder_path = input("Enter complete folder path: ")
+        new_line()
+        if not folder_path:
+            print("No folder path provided. Please try again.")
+            return
+        if not os.path.exists(folder_path):
+            print("The provided folder path does not exist. Please try again.")
+            return
+        return folder_path
+
     def show_menu(self):
-        print_isequals(f"{give_tab_space(3)}GuardianX v1.0\n{give_tab_space(2)}Personal Digital Assistant")
-        menu_options = ["Scan Folder","Folder Statistics","About","Exit"]
+        print_isequals("GuardianX v1.0 - Personal Digital Assistant")
+        menu_options = ["Scan Folder", "Folder Statistics", "About", "Exit"]
+        print("Menu Options:")
         for index, options in enumerate(menu_options, start=1):
-            print(f"{give_tab_space(1)}{index}. {options}")
+            print(f"{index}. {options}")
+
+    def scan_folder(self):
+        folder_path = self.get_folder_path()
+        if not folder_path:
+            return
+        print("Scan Complete!")
+        print(f"Folder: {folder_path}")
+        new_line()
 
     def main(self):
         self.show_menu()
         new_line()
+        self.scan_folder()
+
 
 if __name__ == "__main__":
     app = GuardianX()
